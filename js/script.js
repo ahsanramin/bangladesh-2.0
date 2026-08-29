@@ -1,37 +1,33 @@
-// PRELOADER
 window.addEventListener('load', () => {
     const preloader = document.getElementById('preloader');
     if (preloader) { preloader.style.display = 'none'; }
 });
 
-// THEME TOGGLE (DARK = GREEN BG, LIGHT = RED BG)
 const themeToggle = document.getElementById('theme-toggle');
 const html = document.documentElement;
-
 const applyTheme = (theme) => {
     html.setAttribute('data-theme', theme);
     themeToggle.innerHTML = theme === 'dark' ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
     localStorage.setItem('theme', theme);
 };
 applyTheme(localStorage.getItem('theme') || 'dark');
-
 themeToggle.addEventListener('click', () => {
     applyTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
 });
 
-// MOBILE MENU
 const btn = document.getElementById('mobile-menu-btn');
 const navLinks = document.getElementById('nav-links');
 btn.addEventListener('click', () => navLinks.classList.toggle('show'));
+navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => navLinks.classList.remove('show'));
+});
 
-// CURSOR GLOW
 const cursor = document.getElementById('cursor-glow');
 document.addEventListener('mousemove', e => {
     cursor.style.left = e.clientX + 'px';
     cursor.style.top = e.clientY + 'px';
 });
 
-// TYPEWRITER EFFECT
 const typing = document.querySelector('.typewriter');
 if(typing){
     const text = typing.getAttribute('data-text');
@@ -42,7 +38,6 @@ if(typing){
     type();
 }
 
-// NUMBER COUNTERS
 const counters = document.querySelectorAll('.counter');
 counters.forEach(counter => {
     const target = +counter.getAttribute('data-target');
@@ -55,7 +50,6 @@ counters.forEach(counter => {
     update();
 });
 
-// SCROLL REVEAL ANIMATIONS
 const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if(entry.isIntersecting) entry.target.classList.add('active');
